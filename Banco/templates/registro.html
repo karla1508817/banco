@@ -1,0 +1,40 @@
+{% extends 'formato.html' %}
+
+{% block section %}
+    <form action="/visualizar/" method="POST">{% csrf_token %}
+        {{cuenta_form.cliente.label_tag}}
+        {{cuenta_form.cliente}}
+    </form>
+
+<div class="container mt-4">
+<table class="table table-bordered border-primary">
+    <thead>
+        <tr>
+            <th>NO. de CUENTA</th>
+            <TH>CLIENTE</TH>
+            <th>TIPO DE CUENTA</th>
+            <th>SALDO</th>
+            <th>FECHA DE CREACION</th>
+        </tr>
+    </thead>
+    <tbody>
+    <div class="row">
+        {% for cuenta in cuentas %}
+            <tr>
+                <td>{{cuenta.numero_cuenta}}</td> 
+                <td>{{cuenta.cliente}}</td>
+                <td>{{cuenta.tipo_cuenta}}</td>
+                <td>{{cuenta.saldo}}</td>
+                <td>{{cuenta.fecha_creacion}}</td>
+                <td>
+                    <a href="{% url 'transferencia' cuenta.numero_cuenta %}" type="submit" class="btn btn-outline-danger">Transferencia</button>
+                </td>
+                
+            </tr>
+        {% endfor %}
+    </div>
+    </tbody>
+</table>
+</div>
+
+{% endblock section %}

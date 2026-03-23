@@ -1,0 +1,29 @@
+{% extends 'formato.html' %}
+
+{% block section %}
+<h1 class="display-5"><em>Registro de Clientes</em></h1>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>DPI</th>
+            <th>NOMBRE</th>
+            <th>TELEFONO</th>
+            <th>FECHA_REGISTRO</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+            <tr>
+                <td>{{cliente.dpi}}</td>
+                <td>{{cliente.nombre}}</td>
+                <td>{{cliente.telefono}}</td>
+                <td>{{fecha_registro}}</td>
+                <td>
+                    <a href="{% url 'visualizar' cliente.dpi %}" type="subtmit" class="btn btn-outline-secondary">visualizar</a>
+                </td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock section %}
